@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body {
+      width: 200px;
+      padding: 10px;
+      font-family: sans-serif;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      cursor: pointer;
+    }
+
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h3>AI Studio Monitor</h3>
+    <div class="option">
+      <label for="soundToggle">Play Sound</label>
+      <input type="checkbox" id="soundToggle" checked>
+    </div>
+    <div class="option">
+      <label for="visualToggle">Visual Badge</label>
+      <input type="checkbox" id="visualToggle" checked>
+    </div>
+    <div class="option" style="margin-top: 10px; justify-content: center;">
+      <button id="testSound" style="cursor: pointer; padding: 5px 10px;">Test Sound 🔔</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>

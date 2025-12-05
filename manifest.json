@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "AI Studio Task Monitor",
+    "version": "1.0",
+    "description": "Monitors Google AI Studio and plays a sound when the AI finishes generating a response.",
+    "content_scripts": [
+        {
+            "matches": [
+                "https://aistudio.google.com/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "AI Studio Monitor Settings"
+    },
+    "permissions": [
+        "storage",
+        "notifications"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    }
+}
