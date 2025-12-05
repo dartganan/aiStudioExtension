@@ -3,6 +3,8 @@
 let soundEnabled = true;
 let visualEnabled = true;
 let statusIndicator = null;
+let blinkInterval = null;
+let originalTitle = document.title;
 
 // Initialize settings
 chrome.storage.local.get(['soundEnabled', 'visualEnabled'], (result) => {
@@ -54,16 +56,38 @@ function updateIndicatorVisibility() {
   }
 }
 
+function startTabBlinking() {
+  if (blinkInterval) return;
+
+  originalTitle = document.title;
+  let isOriginal = false;
+
+  blinkInterval = setInterval(() => {
+    document.title = isOriginal ? originalTitle : "🔔 DONE! " + originalTitle;
+    isOriginal = !isOriginal;
+  }, 1000);
+}
+
+function stopTabBlinking() {
+  if (blinkInterval) {
+    clearInterval(blinkInterval);
+    blinkInterval = null;
+    document.title = originalTitle;
+  }
+}
+
 function updateStatus(status) {
   if (!statusIndicator) createStatusIndicator();
 
   switch (status) {
     case 'processing':
+      stopTabBlinking(); // Ensure we stop blinking if a new task starts
       statusIndicator.style.backgroundColor = '#e6c200'; // Yellow/Gold
       statusIndicator.style.color = '#000';
       statusIndicator.textContent = 'AI Monitor: Generating...';
       break;
     case 'finished':
+      startTabBlinking(); // Start blinking title
       statusIndicator.style.backgroundColor = '#1e8e3e'; // Green
       statusIndicator.style.color = '#fff';
       statusIndicator.textContent = 'AI Monitor: Finished!';
@@ -196,6 +220,10 @@ function init() {
   });
 
   bodyObserver.observe(document.body, { childList: true, subtree: true });
+
+  // Stop blinking when user focuses or clicks
+  window.addEventListener('focus', stopTabBlinking);
+  document.addEventListener('click', stopTabBlinking);
 }
 
 // Run init
